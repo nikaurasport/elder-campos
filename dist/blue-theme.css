@@ -254,6 +254,66 @@ p {
   color: #d2dced;
 }
 
+.systems .formation {
+  appearance: none;
+  min-height: 44px;
+  padding: .62rem .9rem;
+  border: 1px solid var(--line);
+  background: #101f36;
+  color: var(--ink);
+  font: 500 1rem Georgia, serif;
+  cursor: pointer;
+  transition: transform .18s ease, border-color .18s ease, background-color .18s ease;
+}
+
+.systems .formation:hover,
+.systems .formation[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: #183252;
+}
+
+.systems .formation:hover {
+  transform: translateY(-2px);
+}
+
+.systems .formation:active {
+  transform: scale(.97);
+}
+
+.systems .formation:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.formation-hint {
+  margin: -1.35rem 0 1.6rem;
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.pitch-lines b {
+  transition: left .38s ease, top .38s ease;
+}
+
+@media (max-width: 620px) {
+  .systems .formation {
+    padding: .5rem .65rem;
+    font-size: .82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .systems .formation,
+  .pitch-lines b {
+    transition: none;
+  }
+
+  .systems .formation:hover,
+  .systems .formation:active {
+    transform: none;
+  }
+}
+
 .featured-players {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.2rem;

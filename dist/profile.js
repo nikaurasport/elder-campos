@@ -23,3 +23,48 @@ function render(){
 }
 window.addEventListener('hashchange', render);
 render();
+
+const formationPicker = document.querySelector('#game-model .systems');
+const tacticalBoard = document.querySelector('#game-model .tactical-board');
+
+if (formationPicker && tacticalBoard) {
+  const players = [...tacticalBoard.querySelectorAll('.pitch-lines b')];
+  const labels = [...tacticalBoard.querySelectorAll('.board-label span')];
+  const buttons = [...formationPicker.querySelectorAll('[data-formation]')];
+  const layouts = {
+    '4-3-3': [[17,15],[17,38],[17,62],[17,85],[49,25],[49,50],[49,75],[82,25],[82,50],[82,75]],
+    '3-2-2-3': [[15,25],[15,50],[15,75],[37,38],[37,62],[57,38],[57,62],[82,25],[82,50],[82,75]],
+    '4-2-4': [[17,15],[17,38],[17,62],[17,85],[48,38],[48,62],[82,15],[82,38],[82,62],[82,85]],
+    '3-1-3-3': [[15,25],[15,50],[15,75],[37,50],[59,25],[59,50],[59,75],[82,25],[82,50],[82,75]],
+    '3-1-2-4': [[15,25],[15,50],[15,75],[36,50],[57,38],[57,62],[82,15],[82,38],[82,62],[82,85]]
+  };
+
+  function selectFormation(name) {
+    const positions = layouts[name];
+    if (!positions) return;
+
+    buttons.forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.formation === name));
+    });
+
+    players.forEach((player, index) => {
+      player.style.left = `${positions[index][0]}%`;
+      player.style.top = `${positions[index][1]}%`;
+    });
+
+    const groups = name.split('-');
+    labels.forEach((label, index) => {
+      label.textContent = groups[index] || '';
+      label.hidden = index >= groups.length;
+    });
+    tacticalBoard.setAttribute('aria-label', `${name} attacking formation on a pitch`);
+  }
+
+  buttons.forEach(button => {
+    button.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') selectFormation(button.dataset.formation);
+    });
+    button.addEventListener('focus', () => selectFormation(button.dataset.formation));
+    button.addEventListener('click', () => selectFormation(button.dataset.formation));
+  });
+}
