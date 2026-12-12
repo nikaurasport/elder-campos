@@ -17,6 +17,45 @@ body {
   background: var(--paper);
 }
 
+header {
+  position: relative;
+}
+
+.language-picker {
+  flex: none;
+  margin-left: 0;
+}
+
+.language-picker select {
+  min-height: 38px;
+  max-width: 9rem;
+  padding: .35rem 1.8rem .35rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: #101f36;
+  color: var(--ink);
+  font: inherit;
+  font-size: .82rem;
+  cursor: pointer;
+}
+
+.language-picker select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 header,
 footer {
   background: #080f1c;
@@ -291,6 +330,17 @@ p {
   font-size: .82rem;
 }
 
+.language-picker {
+  min-width: max-content;
+}
+
+output {
+  direction: ltr;
+  unicode-bidi: isolate;
+  color: var(--muted);
+  font-size: .82rem;
+}
+
 .pitch-lines b {
   transition: left .38s ease, top .38s ease;
 }
@@ -444,6 +494,14 @@ p {
 }
 
 @media (max-width: 900px) {
+  .language-picker {
+    margin-left: auto;
+  }
+
+  .edition {
+    display: none;
+  }
+
   #identity .profile-split {
     grid-template-columns: .75fr 1fr;
     gap: 1rem;
@@ -451,6 +509,27 @@ p {
 }
 
 @media (max-width: 620px) {
+  header {
+    padding-right: 1rem;
+  }
+
+  .language-picker {
+    position: absolute;
+    top: .45rem;
+    right: 1rem;
+    z-index: 2;
+  }
+
+  .language-picker select {
+    max-width: 7.7rem;
+    min-height: 34px;
+    font-size: .76rem;
+  }
+
+  header nav {
+    padding-right: 7.8rem;
+  }
+
   #identity .profile-split {
     grid-template-columns: 1fr;
   }
@@ -516,6 +595,30 @@ p {
 
 .player-directory {
   border-color: var(--line);
+}
+
+html[dir="rtl"] .cover:after {
+  background: linear-gradient(270deg, #0b1424 0%, #0b1424dc 39%, #0b142450 69%, transparent 100%);
+}
+
+html[dir="rtl"] #identity .profile-details > div + div {
+  padding-right: 1rem;
+  padding-left: 0;
+  border-right: 1px solid var(--line);
+  border-left: 0;
+}
+
+html[dir="rtl"] th,
+html[dir="rtl"] td {
+  text-align: right;
+}
+
+@media (max-width: 620px) {
+  html[dir="rtl"] #identity .profile-details > div + div {
+    padding: .8rem 0 0;
+    border-top: 1px solid var(--line);
+    border-right: 0;
+  }
 }
 
 .player-directory summary:after {

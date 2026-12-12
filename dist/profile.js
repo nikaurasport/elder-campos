@@ -17,11 +17,18 @@ function render(){
   }
   document.querySelector('output').textContent = `${String(index+1).padStart(2,'0')} / ${String(sections.length).padStart(2,'0')}`;
   document.querySelectorAll('.progress i').forEach((dot,i) => dot.classList.toggle('active', i === index));
-  document.title = `${names[index]} · Elder Campos | AuraSport`;
+  const localizedNames = window.siteLanguageNames?.[document.documentElement.lang] || names;
+  document.title = `${localizedNames[index]} · Elder Campos | AuraSport`;
   nav.children[index].scrollIntoView({block:'nearest',inline:'nearest'});
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange', render);
+window.addEventListener('site-language-change', () => {
+  const current = sections.findIndex(section => `#${section.id}` === location.hash);
+  const index = current < 0 ? 0 : current;
+  const localizedNames = window.siteLanguageNames?.[document.documentElement.lang] || names;
+  document.title = `${localizedNames[index]} · Elder Campos | AuraSport`;
+});
 render();
 
 const formationPicker = document.querySelector('#game-model .systems');
