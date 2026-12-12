@@ -283,7 +283,7 @@ p {
   position: absolute;
   inset: 0 0 0 auto;
   z-index: -1;
-  width: 58%;
+  width: 50%;
   height: auto;
   min-height: 0;
   background: transparent;
@@ -307,10 +307,6 @@ p {
 .coach-visual .hero-slide.is-active {
   z-index: 1;
   opacity: 1;
-}
-
-.coach-visual .hero-slide[src*="brazil-training"] {
-  object-position: center 35%;
 }
 
 .coach-visual figcaption,
@@ -468,8 +464,12 @@ p {
   border-color: #344965;
 }
 
+#game-model .systems {
+  margin: -.35rem 0 0;
+}
+
 #game-model .formation-hint {
-  margin-bottom: .9rem;
+  margin: .35rem 0 .65rem;
 }
 
 #game-model .split {
@@ -1146,5 +1146,167 @@ summary:focus-visible {
     align-items: flex-start;
     flex-direction: column;
     gap: .55rem;
+  }
+}
+
+@media (min-width: 901px) and (min-height: 700px) {
+  body {
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  main {
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
+  }
+
+  main > section {
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+    padding-block: clamp(1rem, 3vh, 1.75rem);
+    overflow: hidden;
+  }
+
+  main > section:not(#home):not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  #home.cover {
+    min-height: 0;
+    padding-block: clamp(1.25rem, 3vh, 2.5rem);
+  }
+
+  main > section:not(#home) > h2 {
+    margin: .4rem 0 .85rem;
+    font-size: clamp(2.4rem, 4vw, 3.5rem);
+  }
+
+  #methodology .weeks {
+    gap: .65rem;
+  }
+
+  #methodology .weeks article {
+    padding: .75rem;
+  }
+
+  #methodology .weeks h3 {
+    margin: .35rem 0;
+  }
+
+  #methodology .weeks p {
+    font-size: .84rem;
+    line-height: 1.38;
+  }
+
+  #methodology .microcycle {
+    margin-top: .9rem;
+    padding: .65rem 0;
+  }
+
+  #methodology .microcycle span {
+    font-size: .72rem;
+  }
+
+  #game-model .systems {
+    gap: .45rem;
+    margin-bottom: 0;
+  }
+
+  #attacking .phase-visual,
+  #defending .phase-visual {
+    margin-bottom: .65rem;
+    padding: .4rem;
+  }
+
+  #attacking .attacking-grid {
+    gap: .65rem;
+  }
+
+  #attacking .attacking-grid article {
+    padding: .75rem;
+  }
+
+  #attacking .attacking-grid h3 {
+    margin: .35rem 0;
+    font-size: 1.15rem;
+  }
+
+  #attacking .attacking-grid li {
+    padding: .12rem 0;
+    font-size: .8rem;
+    line-height: 1.35;
+  }
+
+  #defending .defense article {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: .7rem;
+    padding: .65rem 0;
+  }
+
+  #defending .defense h3 {
+    margin-bottom: .3rem;
+    font-size: 1rem;
+  }
+
+  #defending .defense p {
+    font-size: .84rem;
+    line-height: 1.38;
+  }
+
+  #players > h2 {
+    margin-bottom: .7rem;
+  }
+
+  #players .record-stat {
+    gap: .8rem;
+    margin: .65rem 0 .8rem;
+    padding: .65rem 1rem;
+  }
+
+  #players .record-stat strong {
+    font-size: clamp(2rem, 4vh, 2.8rem);
+  }
+
+  #players .featured-players {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .7rem;
+  }
+
+  #players .player-card img {
+    height: clamp(120px, 18vh, 180px);
+  }
+
+  #players .player-card > div {
+    padding: .6rem;
+  }
+
+  #players .player-card h3 {
+    margin: .28rem 0;
+    font-size: 1.08rem;
+  }
+
+  #players .player-card p {
+    font-size: .78rem;
+    line-height: 1.35;
+  }
+
+  #players .player-card b {
+    margin-top: .45rem;
+  }
+
+  #players .player-directory {
+    margin-top: .65rem;
+  }
+
+  #players .player-directory summary {
+    padding: .55rem 0;
+  }
+
+  #players .table-wrap {
+    max-height: clamp(150px, 21vh, 220px);
   }
 }
