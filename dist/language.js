@@ -194,19 +194,56 @@
     'João Vitor Souza wearing an FC Porto shirt': ['João Vitor Souza usando a camisa do FC Porto', 'جواو فيتور سوزا يرتدي قميص نادي بورتو', 'João Vitor Souza con una camiseta del FC Porto', 'Ο João Vitor Souza με φανέλα της FC Porto', 'FCポルトのシャツを着たジョアン・ヴィトル・ソウザ', '身穿波尔图球衣的若昂·维托尔·索萨', 'FC 포르투 유니폼을 입은 주앙 비토르 소우자'],
     'Luca Meirelles wearing Shakhtar Donetsk colors': ['Luca Meirelles usando as cores do Shakhtar Donetsk', 'لوكا ميريليس بألوان شاختار دونيتسك', 'Luca Meirelles con los colores del Shakhtar Donetsk', 'Ο Luca Meirelles με τα χρώματα της Shakhtar Donetsk', 'シャフタール・ドネツクのカラーを身に着けたルカ・メイレレス', '身穿顿涅茨克矿工队服的卢卡·梅雷莱斯', '샤흐타르 도네츠크 유니폼을 입은 루카 메이렐리스'],
     'Elder Campos standing on the training pitch in the Brazil CBF training kit with a ball': ['Elder Campos em pé no campo de treino com o uniforme da CBF e uma bola', 'إيلدر كامبوس واقف في ملعب التدريب بزي الاتحاد البرازيلي وبجواره كرة', 'Elder Campos de pie en el campo de entrenamiento con la equipación de la CBF y un balón', 'Ο Elder Campos στο γήπεδο προπόνησης με την εμφάνιση της CBF και μια μπάλα', 'CBFのトレーニングウェアを着てボールとともに練習場に立つエルデル・カンポス', '身穿巴西足协训练服、站在球场上并配有足球的埃尔德·坎波斯', 'CBF 훈련복을 입고 공과 함께 훈련장에 서 있는 엘데르 캄포스'],
-    'Elder Campos with two Santos staff members holding a trophy': ['Elder Campos com dois integrantes da comissão do Santos segurando um troféu', 'إيلدر كامبوس مع عضوين من طاقم سانتوس وهم يحملون كأساً', 'Elder Campos con dos miembros del cuerpo técnico del Santos sosteniendo un trofeo', 'Ο Elder Campos με δύο μέλη του επιτελείου της Santos να κρατούν ένα τρόπαιο', 'トロフィーを持つサントスのスタッフ2人と並ぶエルデル・カンポス', '埃尔德·坎波斯与两名桑托斯工作人员一起举着奖杯', '트로피를 든 산투스 스태프 두 명과 함께한 엘데르 캄포스']
+    'Elder Campos with two Santos staff members holding a trophy': ['Elder Campos com dois integrantes da comissão do Santos segurando um troféu', 'إيلدر كامبوس مع عضوين من طاقم سانتوس وهم يحملون كأساً', 'Elder Campos con dos miembros del cuerpo técnico del Santos sosteniendo un trofeo', 'Ο Elder Campos με δύο μέλη του επιτελείου της Santos να κρατούν ένα τρόπαιο', 'トロフィーを持つサントスのスタッフ2人と並ぶエルデル・カンポス', '埃尔德·坎波斯与两名桑托斯工作人员一起举着奖杯', '트로피를 든 산투스 스태프 두 명과 함께한 엘데르 캄포스'],
+    'Portuguesa Santista crest': ['Escudo da Portuguesa Santista', 'شعار نادي بورتوغيزا سانتيستا', 'Escudo de Portuguesa Santista', 'Έμβλημα της Portuguesa Santista', 'ポルトゥゲーザ・サンティスタのエンブレム', '葡萄牙桑蒂斯塔队徽', '포르투게사 산티스타 엠블럼'],
+    'Santos FC crest': ['Escudo do Santos FC', 'شعار نادي سانتوس', 'Escudo del Santos FC', 'Έμβλημα της Santos FC', 'サントスFCのエンブレム', '桑托斯足球俱乐部队徽', '산투스 FC 엠블럼'],
+    'Brazil national football team crest': ['Escudo da Seleção Brasileira', 'شعار منتخب البرازيل لكرة القدم', 'Escudo de la selección brasileña de fútbol', 'Έμβλημα της εθνικής ομάδας ποδοσφαίρου της Βραζιλίας', 'ブラジル代表サッカーチームのエンブレム', '巴西国家足球队队徽', '브라질 축구 국가대표팀 엠블럼']
+  };
+
+  const clubLogoGroupLabels = {
+    en: 'Club and national team logos',
+    pt: 'Escudos dos clubes e da seleção',
+    ar: 'شعارات الأندية والمنتخب الوطني',
+    es: 'Escudos de clubes y selecciones',
+    el: 'Εμβλήματα συλλόγων και εθνικής ομάδας',
+    ja: 'クラブと代表チームのエンブレム',
+    zh: '俱乐部与国家队队徽',
+    ko: '클럽 및 국가대표팀 엠블럼'
+  };
+
+  const tacticalDiagramLabels = {
+    attacking: {
+      en: 'Attacking phases: centre-back passes to the defensive midfielders in build-up; fullbacks, wingers and midfielders combine before the striker finishes',
+      pt: 'Fases ofensivas: o zagueiro toca para os volantes na construção; laterais, pontas e meio-campistas combinam antes da finalização do centroavante.',
+      ar: 'مراحل الهجوم: يمرر قلب الدفاع إلى لاعبي الارتكاز أثناء البناء؛ ويتعاون الظهيران والجناحان ولاعبو الوسط قبل إنهاء المهاجم للهجمة.',
+      es: 'Fases de ataque: el central pasa a los mediocentros defensivos en la salida; laterales, extremos y centrocampistas combinan antes de que el delantero finalice.',
+      el: 'Επιθετικές φάσεις: ο στόπερ πασάρει στους αμυντικούς μέσους στην ανάπτυξη· μπακ, εξτρέμ και μέσοι συνδυάζονται πριν τελειώσει τη φάση ο επιθετικός.',
+      ja: '攻撃の各局面：ビルドアップでセンターバックが守備的ミッドフィールダーへパス。サイドバック、ウイング、ミッドフィールダーが連係し、最後にフォワードがシュートする。',
+      zh: '进攻阶段：后卫在组织进攻时传球给防守型中场；边后卫、边锋和中场球员配合，最后由前锋完成射门。',
+      ko: '공격 단계: 빌드업에서 센터백이 수비형 미드필더에게 패스하고, 풀백·윙어·미드필더가 연계한 뒤 스트라이커가 마무리합니다.'
+    },
+    defending: {
+      en: 'Compact 4-4-2 defensive block, pressing and guiding play wide',
+      pt: 'Bloco defensivo compacto em 4-4-2, pressão e orientação para as laterais',
+      ar: 'كتلة دفاعية متقاربة 4-4-2 مع الضغط وتوجيه اللعب إلى الأطراف',
+      es: 'Bloque defensivo compacto 4-4-2, presión y orientación hacia las bandas',
+      el: 'Συμπαγές αμυντικό μπλοκ 4-4-2, πίεση και καθοδήγηση προς τα άκρα',
+      ja: 'コンパクトな4-4-2の守備ブロック、プレス、サイドへの誘導',
+      zh: '紧凑的4-4-2防守阵型、逼抢并引导对手走边路',
+      ko: '컴팩트한 4-4-2 수비 블록, 압박과 측면 유도'
+    }
   };
 
   const slideshow = {
     captions: {
-      en: ['Elder Campos · Santos', 'Elder Campos · Brazil training ground', 'Elder Campos · Santos staff'],
-      pt: ['Elder Campos · Santos', 'Elder Campos · Campo de treino da Seleção', 'Elder Campos · Comissão do Santos'],
-      ar: ['إيلدر كامبوس · سانتوس', 'إيلدر كامبوس · ملعب تدريب البرازيل', 'إيلدر كامبوس · طاقم سانتوس'],
-      es: ['Elder Campos · Santos', 'Elder Campos · Campo de entrenamiento de Brasil', 'Elder Campos · Cuerpo técnico del Santos'],
-      el: ['Elder Campos · Santos', 'Elder Campos · Προπονητικό γήπεδο Βραζιλίας', 'Elder Campos · Επιτελείο Santos'],
-      ja: ['エルデル・カンポス · サントス', 'エルデル・カンポス · ブラジルの練習場', 'エルデル・カンポス · サントスのスタッフ'],
-      zh: ['埃尔德·坎波斯 · 桑托斯', '埃尔德·坎波斯 · 巴西训练场', '埃尔德·坎波斯 · 桑托斯教练组'],
-      ko: ['엘데르 캄포스 · 산투스', '엘데르 캄포스 · 브라질 훈련장', '엘데르 캄포스 · 산투스 스태프']
+      en: ['Elder Campos · Santos', 'Elder Campos · Brazil training ground'],
+      pt: ['Elder Campos · Santos', 'Elder Campos · Campo de treino da Seleção'],
+      ar: ['إيلدر كامبوس · سانتوس', 'إيلدر كامبوس · ملعب تدريب البرازيل'],
+      es: ['Elder Campos · Santos', 'Elder Campos · Campo de entrenamiento de Brasil'],
+      el: ['Elder Campos · Santos', 'Elder Campos · Προπονητικό γήπεδο Βραζιλίας'],
+      ja: ['エルデル・カンポス · サントス', 'エルデル・カンポス · ブラジルの練習場'],
+      zh: ['埃尔德·坎波斯 · 桑托斯', '埃尔德·坎波斯 · 巴西训练场'],
+      ko: ['엘데르 캄포스 · 산투스', '엘데르 캄포스 · 브라질 훈련장']
     },
     controls: {
       en: { pause: 'Pause slideshow', resume: 'Resume slideshow' },
@@ -217,6 +254,36 @@
       ja: { pause: 'スライドショーを一時停止', resume: 'スライドショーを再開' },
       zh: { pause: '暂停轮播', resume: '继续轮播' },
       ko: { pause: '슬라이드쇼 일시정지', resume: '슬라이드쇼 재개' }
+    },
+    profileCaptions: {
+      en: ['Elder Campos · On the training ground', 'Elder Campos · Santos staff'],
+      pt: ['Elder Campos · No campo de treinamento', 'Elder Campos · Comissão do Santos'],
+      ar: ['إيلدر كامبوس · في ملعب التدريب', 'إيلدر كامبوس · طاقم سانتوس'],
+      es: ['Elder Campos · En el campo de entrenamiento', 'Elder Campos · Cuerpo técnico del Santos'],
+      el: ['Elder Campos · Στο γήπεδο προπόνησης', 'Elder Campos · Επιτελείο Santos'],
+      ja: ['エルデル・カンポス · 練習場にて', 'エルデル・カンポス · サントスのスタッフ'],
+      zh: ['埃尔德·坎波斯 · 在训练场', '埃尔德·坎波斯 · 桑托斯教练组'],
+      ko: ['엘데르 캄포스 · 훈련장에서', '엘데르 캄포스 · 산투스 스태프']
+    },
+    profileControls: {
+      en: 'Show next profile photo',
+      pt: 'Mostrar próxima foto do perfil',
+      ar: 'عرض صورة الملف الشخصي التالية',
+      es: 'Mostrar la siguiente foto del perfil',
+      el: 'Εμφάνιση επόμενης φωτογραφίας προφίλ',
+      ja: '次のプロフィール写真を表示',
+      zh: '显示下一张个人照片',
+      ko: '다음 프로필 사진 표시'
+    },
+    profileGallery: {
+      en: 'Profile photos',
+      pt: 'Fotos do perfil',
+      ar: 'صور الملف الشخصي',
+      es: 'Fotos del perfil',
+      el: 'Φωτογραφίες προφίλ',
+      ja: 'プロフィール写真',
+      zh: '个人照片',
+      ko: '프로필 사진'
     },
     carousel: {
       en: 'Elder Campos photo slideshow',
@@ -315,13 +382,20 @@
       '.systems': activeLanguage === 'pt' ? 'Selecione um esquema tático' : activeLanguage === 'ar' ? 'اختر تشكيلاً تكتيكياً' : activeLanguage === 'es' ? 'Selecciona un sistema táctico' : activeLanguage === 'el' ? 'Επιλέξτε τακτικό σχηματισμό' : activeLanguage === 'ja' ? 'フォーメーションを選択' : activeLanguage === 'zh' ? '选择战术阵型' : activeLanguage === 'ko' ? '전술 포메이션 선택' : 'Select a tactical formation',
       '#language-toggle': `${languageLabels[activeLanguage]} · ${phraseMap.get('Choose language')[activeLanguage]}`,
       '#language-menu': phraseMap.get('Choose language')[activeLanguage],
-      '.coach-visual': slideshow.carousel[activeLanguage]
+      '.coach-visual': slideshow.carousel[activeLanguage],
+      '.profile-photo': slideshow.profileGallery[activeLanguage],
+      '.club-logos': clubLogoGroupLabels[activeLanguage],
+      '#attacking .phase-visual': tacticalDiagramLabels.attacking[activeLanguage],
+      '#defending .phase-visual': tacticalDiagramLabels.defending[activeLanguage]
     };
     for (const [selector, value] of Object.entries(localizedAttributes)) {
       document.querySelector(selector).setAttribute('aria-label', value);
     }
     const activeSlide = Math.max(0, [...document.querySelectorAll('.hero-slide')].findIndex(image => image.classList.contains('is-active')));
     document.querySelector('.hero-caption').textContent = slideshow.captions[activeLanguage][activeSlide];
+    const activeProfilePhoto = Math.max(0, [...document.querySelectorAll('.profile-photo-slide')].findIndex(image => image.classList.contains('is-active')));
+    document.querySelector('.profile-photo-caption').textContent = slideshow.profileCaptions[activeLanguage][activeProfilePhoto];
+    document.querySelector('.profile-photo-switch').setAttribute('aria-label', slideshow.profileControls[activeLanguage]);
     const slideshowToggle = document.querySelector('.slideshow-toggle');
     const controlLabel = slideshowToggle.getAttribute('aria-pressed') === 'true' ? 'resume' : 'pause';
     slideshowToggle.setAttribute('aria-label', slideshow.controls[activeLanguage][controlLabel]);

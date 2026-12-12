@@ -187,6 +187,83 @@ p {
   padding: 1.3rem 0;
 }
 
+.club-logos {
+  position: absolute;
+  left: 0;
+  bottom: -66px;
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.club-logo {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  flex: 0 0 54px;
+  place-items: center;
+  width: 54px;
+  height: 58px;
+  overflow: hidden;
+}
+
+.club-logo::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: 14%;
+  bottom: 4px;
+  left: 14%;
+  height: 6px;
+  border-radius: 50%;
+  background: #0009;
+  filter: blur(4px);
+}
+
+.club-logo img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: auto;
+  width: 48px;
+  max-width: 48px;
+  height: 48px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 2px #0005);
+}
+
+.club-logo::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: -20% auto -20% -60%;
+  width: 42%;
+  background: linear-gradient(100deg, transparent, #ffffffa6, transparent);
+  transform: skewX(-20deg);
+  opacity: .24;
+  pointer-events: none;
+}
+
+.club-logo:hover::after {
+  animation: club-logo-gleam .75s ease-out;
+}
+
+@keyframes club-logo-gleam {
+  from {
+    transform: translateX(-120%) skewX(-20deg);
+    opacity: 0;
+  }
+
+  35% {
+    opacity: .8;
+  }
+
+  to {
+    transform: translateX(420%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
 .cover .eyebrow {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   color: var(--accent);
@@ -234,10 +311,6 @@ p {
 
 .coach-visual .hero-slide[src*="brazil-training"] {
   object-position: center 35%;
-}
-
-.coach-visual .hero-slide[src*="trophy"] {
-  object-position: center top;
 }
 
 .coach-visual figcaption,
@@ -303,6 +376,65 @@ p {
 
 .profile-photo {
   background: #17243a;
+  overflow: hidden;
+}
+
+.profile-photo .profile-photo-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .45s ease;
+}
+
+.profile-photo .profile-photo-slide.is-active {
+  z-index: 1;
+  opacity: 1;
+}
+
+.profile-photo .profile-photo-switch {
+  position: absolute;
+  z-index: 3;
+  top: .7rem;
+  right: .7rem;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #ffffff99;
+  background: #07101d99;
+  color: #fff;
+  font: 1.35rem/1 ui-sans-serif, system-ui, sans-serif;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+.profile-photo .profile-photo-switch:hover {
+  background: #07101ddd;
+}
+
+.profile-photo .profile-photo-switch:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.honors-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  align-items: start;
+  gap: clamp(1.25rem, 3.5vw, 3rem);
+}
+
+.honors-grid .list-heading {
+  margin-top: 0;
+}
+
+.honors-grid .table-wrap {
+  max-height: none;
+}
+
+.honors-accolades dl {
+  grid-template-columns: minmax(48px, 20%) 1fr;
 }
 
 .statement {
@@ -334,6 +466,118 @@ p {
 .tactical-board {
   background: #12233d;
   border-color: #344965;
+}
+
+#game-model .formation-hint {
+  margin-bottom: .9rem;
+}
+
+#game-model .split {
+  align-items: start;
+}
+
+.phase-visual {
+  margin: 0 0 1.15rem;
+  padding: .6rem;
+}
+
+.phase-field > svg:not(.play-ball) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.phase-pitch {
+  fill: #132946;
+  stroke: #7292b8;
+  stroke-width: 2;
+}
+
+.phase-lines {
+  fill: none;
+  stroke: #7292b8;
+  stroke-width: 2;
+}
+
+.phase-zone {
+  fill: #86bdff12;
+  opacity: .14;
+  transition: opacity .55s ease, fill .55s ease;
+}
+
+.phase-zone.is-current {
+  fill: #86bdff2b;
+  opacity: 1;
+}
+
+.attack-players {
+  fill: var(--accent);
+}
+
+.attack-players circle,
+.defense-players circle,
+.opponent-player {
+  stroke: #d7e7fa;
+  stroke-width: 2;
+  transition: cx 1.15s cubic-bezier(.22,.7,.25,1), cy 1.15s cubic-bezier(.22,.7,.25,1);
+}
+
+.defense-zone {
+  fill: #86bdff0d;
+  stroke: #86bdff55;
+  stroke-dasharray: 6 6;
+  transition: fill .55s ease, stroke .55s ease;
+}
+
+.defense-zone.is-current {
+  fill: #86bdff21;
+  stroke: #86bdffb3;
+}
+
+.opponent-player {
+  fill: #f0a36d;
+}
+
+.defense-players {
+  fill: var(--accent);
+}
+
+.phase-field {
+  position: relative;
+}
+
+.play-ball {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  top: var(--ball-y, 50%);
+  left: var(--ball-x, 14%);
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px #0009);
+  transform: translate(-50%, -50%);
+  transition: left .55s cubic-bezier(.22,.7,.25,1), top .55s cubic-bezier(.22,.7,.25,1);
+  pointer-events: none;
+}
+
+#attacking .attacking-grid article,
+#defending .defense article {
+  border-radius: 3px;
+  transition: background-color .45s ease, border-color .45s ease, box-shadow .45s ease;
+}
+
+#attacking .attacking-grid article.is-current,
+#defending .defense article.is-current {
+  background: #86bdff12;
+  border-color: #86bdff88;
+  box-shadow: inset 0 2px var(--accent), 0 8px 24px #0002;
+}
+
+#attacking .attacking-grid article:focus-visible,
+#defending .defense article:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .pitch-lines {
@@ -370,6 +614,11 @@ p {
 .record-stat {
   background: #13233b;
   color: var(--ink);
+}
+
+.record-stat strong,
+#attacking .attacking-grid h3 {
+  font-family: "Gill Sans", "Gill Sans MT", "Trebuchet MS", sans-serif;
 }
 
 .record-stat strong {
@@ -443,8 +692,21 @@ output {
 @media (prefers-reduced-motion: reduce) {
   .systems .formation,
   .pitch-lines b,
-  .coach-visual .hero-slide {
+  .attack-players circle,
+  .defense-players circle,
+  .opponent-player,
+  .phase-zone,
+  .defense-zone,
+  #attacking .attacking-grid article,
+  #defending .defense article,
+  .play-ball,
+  .coach-visual .hero-slide,
+  .profile-photo .profile-photo-slide {
     transition: none;
+  }
+
+  .club-logo:hover::after {
+    animation: none;
   }
 
   .systems .formation:hover,
@@ -626,6 +888,10 @@ output {
   #identity .profile-photo {
     height: 300px;
     max-width: 320px;
+  }
+
+  .honors-grid {
+    grid-template-columns: 1fr;
   }
 
   #identity .profile-details {
@@ -817,6 +1083,25 @@ summary:focus-visible {
     max-width: 100%;
     padding: 0;
     margin-top: 25svh;
+  }
+
+  .club-logos {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    gap: .35rem;
+    margin-top: .8rem;
+  }
+
+  .club-logo {
+    flex-basis: 54px;
+    width: 54px;
+    height: 58px;
+  }
+
+  .club-logo img {
+    max-width: 48px;
+    height: 48px;
   }
 
   .cover h1 {
