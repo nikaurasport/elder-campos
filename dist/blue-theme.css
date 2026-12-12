@@ -1182,11 +1182,11 @@ summary:focus-visible {
     position: absolute;
     inset: -24svh 0 auto;
     z-index: -1;
-    color: #ffffff52;
+    color: #fff;
     font-size: clamp(3rem, 15vw, 4rem);
     line-height: .9;
     margin: 0;
-    mix-blend-mode: screen;
+    text-shadow: 0 2px 12px #0b1424;
     pointer-events: none;
   }
 
