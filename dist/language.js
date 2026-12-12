@@ -192,7 +192,42 @@
     "Jair Cunha in Brazil's yellow kit with a crowd in the background": ['Jair Cunha com o uniforme amarelo do Brasil e a torcida ao fundo', 'جاير كونيا بقميص البرازيل الأصفر والجماهير في الخلفية', 'Jair Cunha con la camiseta amarilla de Brasil y la afición al fondo', 'Ο Jair Cunha με την κίτρινη φανέλα της Βραζιλίας και τους φιλάθλους στο φόντο', 'ブラジルの黄色いユニフォームを着たジャイル・クーニャ。背景には観客席', '身穿巴西黄色球衣的雅伊尔·库尼亚，背景为观众席', '브라질 노란색 유니폼을 입고 관중을 배경으로 한 자이르 쿠냐'],
     "Gabriel Bontempo in Brazil's yellow kit against a white background": ['Gabriel Bontempo com o uniforme amarelo do Brasil diante de um fundo branco', 'غابرييل بونتيمبو بقميص البرازيل الأصفر أمام خلفية بيضاء', 'Gabriel Bontempo con la camiseta amarilla de Brasil sobre un fondo blanco', 'Ο Gabriel Bontempo με την κίτρινη φανέλα της Βραζιλίας σε λευκό φόντο', '白い背景を前にブラジルの黄色いユニフォームを着たガブリエル・ボンテンポ', '身穿巴西黄色球衣、白色背景前的加布里埃尔·邦滕波', '흰색 배경 앞에서 브라질 노란색 유니폼을 입은 가브리엘 본템포'],
     'João Vitor Souza wearing an FC Porto shirt': ['João Vitor Souza usando a camisa do FC Porto', 'جواو فيتور سوزا يرتدي قميص نادي بورتو', 'João Vitor Souza con una camiseta del FC Porto', 'Ο João Vitor Souza με φανέλα της FC Porto', 'FCポルトのシャツを着たジョアン・ヴィトル・ソウザ', '身穿波尔图球衣的若昂·维托尔·索萨', 'FC 포르투 유니폼을 입은 주앙 비토르 소우자'],
-    'Luca Meirelles wearing Shakhtar Donetsk colors': ['Luca Meirelles usando as cores do Shakhtar Donetsk', 'لوكا ميريليس بألوان شاختار دونيتسك', 'Luca Meirelles con los colores del Shakhtar Donetsk', 'Ο Luca Meirelles με τα χρώματα της Shakhtar Donetsk', 'シャフタール・ドネツクのカラーを身に着けたルカ・メイレレス', '身穿顿涅茨克矿工队服的卢卡·梅雷莱斯', '샤흐타르 도네츠크 유니폼을 입은 루카 메이렐리스']
+    'Luca Meirelles wearing Shakhtar Donetsk colors': ['Luca Meirelles usando as cores do Shakhtar Donetsk', 'لوكا ميريليس بألوان شاختار دونيتسك', 'Luca Meirelles con los colores del Shakhtar Donetsk', 'Ο Luca Meirelles με τα χρώματα της Shakhtar Donetsk', 'シャフタール・ドネツクのカラーを身に着けたルカ・メイレレス', '身穿顿涅茨克矿工队服的卢卡·梅雷莱斯', '샤흐타르 도네츠크 유니폼을 입은 루카 메이렐리스'],
+    'Elder Campos standing on the training pitch in the Brazil CBF training kit with a ball': ['Elder Campos em pé no campo de treino com o uniforme da CBF e uma bola', 'إيلدر كامبوس واقف في ملعب التدريب بزي الاتحاد البرازيلي وبجواره كرة', 'Elder Campos de pie en el campo de entrenamiento con la equipación de la CBF y un balón', 'Ο Elder Campos στο γήπεδο προπόνησης με την εμφάνιση της CBF και μια μπάλα', 'CBFのトレーニングウェアを着てボールとともに練習場に立つエルデル・カンポス', '身穿巴西足协训练服、站在球场上并配有足球的埃尔德·坎波斯', 'CBF 훈련복을 입고 공과 함께 훈련장에 서 있는 엘데르 캄포스'],
+    'Elder Campos with two Santos staff members holding a trophy': ['Elder Campos com dois integrantes da comissão do Santos segurando um troféu', 'إيلدر كامبوس مع عضوين من طاقم سانتوس وهم يحملون كأساً', 'Elder Campos con dos miembros del cuerpo técnico del Santos sosteniendo un trofeo', 'Ο Elder Campos με δύο μέλη του επιτελείου της Santos να κρατούν ένα τρόπαιο', 'トロフィーを持つサントスのスタッフ2人と並ぶエルデル・カンポス', '埃尔德·坎波斯与两名桑托斯工作人员一起举着奖杯', '트로피를 든 산투스 스태프 두 명과 함께한 엘데르 캄포스']
+  };
+
+  const slideshow = {
+    captions: {
+      en: ['Elder Campos · Santos', 'Elder Campos · Brazil training ground', 'Elder Campos · Santos staff'],
+      pt: ['Elder Campos · Santos', 'Elder Campos · Campo de treino da Seleção', 'Elder Campos · Comissão do Santos'],
+      ar: ['إيلدر كامبوس · سانتوس', 'إيلدر كامبوس · ملعب تدريب البرازيل', 'إيلدر كامبوس · طاقم سانتوس'],
+      es: ['Elder Campos · Santos', 'Elder Campos · Campo de entrenamiento de Brasil', 'Elder Campos · Cuerpo técnico del Santos'],
+      el: ['Elder Campos · Santos', 'Elder Campos · Προπονητικό γήπεδο Βραζιλίας', 'Elder Campos · Επιτελείο Santos'],
+      ja: ['エルデル・カンポス · サントス', 'エルデル・カンポス · ブラジルの練習場', 'エルデル・カンポス · サントスのスタッフ'],
+      zh: ['埃尔德·坎波斯 · 桑托斯', '埃尔德·坎波斯 · 巴西训练场', '埃尔德·坎波斯 · 桑托斯教练组'],
+      ko: ['엘데르 캄포스 · 산투스', '엘데르 캄포스 · 브라질 훈련장', '엘데르 캄포스 · 산투스 스태프']
+    },
+    controls: {
+      en: { pause: 'Pause slideshow', resume: 'Resume slideshow' },
+      pt: { pause: 'Pausar apresentação', resume: 'Retomar apresentação' },
+      ar: { pause: 'إيقاف عرض الشرائح مؤقتاً', resume: 'استئناف عرض الشرائح' },
+      es: { pause: 'Pausar presentación', resume: 'Reanudar presentación' },
+      el: { pause: 'Παύση παρουσίασης', resume: 'Συνέχιση παρουσίασης' },
+      ja: { pause: 'スライドショーを一時停止', resume: 'スライドショーを再開' },
+      zh: { pause: '暂停轮播', resume: '继续轮播' },
+      ko: { pause: '슬라이드쇼 일시정지', resume: '슬라이드쇼 재개' }
+    },
+    carousel: {
+      en: 'Elder Campos photo slideshow',
+      pt: 'Apresentação de fotos de Elder Campos',
+      ar: 'عرض صور إيلدر كامبوس',
+      es: 'Presentación de fotos de Elder Campos',
+      el: 'Παρουσίαση φωτογραφιών του Elder Campos',
+      ja: 'エルデル・カンポスの写真スライドショー',
+      zh: '埃尔德·坎波斯照片轮播',
+      ko: '엘데르 캄포스 사진 슬라이드쇼'
+    }
   };
 
   const picker = document.querySelector('.language-picker');
@@ -279,11 +314,17 @@
       '.brand': activeLanguage === 'pt' ? 'Página inicial AuraSport' : activeLanguage === 'ar' ? 'الصفحة الرئيسية لـ AuraSport' : activeLanguage === 'es' ? 'Inicio de AuraSport' : activeLanguage === 'el' ? 'Αρχική AuraSport' : activeLanguage === 'ja' ? 'AuraSport ホーム' : activeLanguage === 'zh' ? 'AuraSport 首页' : activeLanguage === 'ko' ? 'AuraSport 홈' : 'AuraSport home',
       '.systems': activeLanguage === 'pt' ? 'Selecione um esquema tático' : activeLanguage === 'ar' ? 'اختر تشكيلاً تكتيكياً' : activeLanguage === 'es' ? 'Selecciona un sistema táctico' : activeLanguage === 'el' ? 'Επιλέξτε τακτικό σχηματισμό' : activeLanguage === 'ja' ? 'フォーメーションを選択' : activeLanguage === 'zh' ? '选择战术阵型' : activeLanguage === 'ko' ? '전술 포메이션 선택' : 'Select a tactical formation',
       '#language-toggle': `${languageLabels[activeLanguage]} · ${phraseMap.get('Choose language')[activeLanguage]}`,
-      '#language-menu': phraseMap.get('Choose language')[activeLanguage]
+      '#language-menu': phraseMap.get('Choose language')[activeLanguage],
+      '.coach-visual': slideshow.carousel[activeLanguage]
     };
     for (const [selector, value] of Object.entries(localizedAttributes)) {
       document.querySelector(selector).setAttribute('aria-label', value);
     }
+    const activeSlide = Math.max(0, [...document.querySelectorAll('.hero-slide')].findIndex(image => image.classList.contains('is-active')));
+    document.querySelector('.hero-caption').textContent = slideshow.captions[activeLanguage][activeSlide];
+    const slideshowToggle = document.querySelector('.slideshow-toggle');
+    const controlLabel = slideshowToggle.getAttribute('aria-pressed') === 'true' ? 'resume' : 'pause';
+    slideshowToggle.setAttribute('aria-label', slideshow.controls[activeLanguage][controlLabel]);
 
     const board = document.querySelector('.tactical-board');
     const formation = document.querySelector('.formation[aria-pressed="true"]')?.dataset.formation || '3-2-2-3';
@@ -326,6 +367,7 @@
   }
 
   window.siteLanguageNames = sectionNames;
+  window.siteSlideshow = slideshow;
   toggle.addEventListener('click', () => setMenuOpen(menu.hidden));
   toggle.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !menu.hidden) {

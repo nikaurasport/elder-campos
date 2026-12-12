@@ -75,3 +75,70 @@ if (formationPicker && tacticalBoard) {
     button.addEventListener('click', () => selectFormation(button.dataset.formation));
   });
 }
+
+const heroSlideshow = document.querySelector('.coach-visual');
+
+if (heroSlideshow) {
+  const slides = [...heroSlideshow.querySelectorAll('.hero-slide')];
+  const caption = heroSlideshow.querySelector('.hero-caption');
+  const toggle = heroSlideshow.querySelector('.slideshow-toggle');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let activeSlide = Math.max(0, slides.findIndex(slide => slide.classList.contains('is-active')));
+  let paused = false;
+  let timer;
+
+  function showSlide(index) {
+    activeSlide = index;
+    slides.forEach((slide, slideIndex) => {
+      const active = slideIndex === activeSlide;
+      slide.classList.toggle('is-active', active);
+      slide.setAttribute('aria-hidden', String(!active));
+    });
+    const language = document.documentElement.lang;
+    caption.textContent = window.siteSlideshow?.captions[language]?.[activeSlide] || window.siteSlideshow?.captions.en[activeSlide];
+  }
+
+  function stopSlideshow() {
+    window.clearInterval(timer);
+    timer = undefined;
+  }
+
+  function startSlideshow() {
+    if (paused || reducedMotion.matches || document.hidden || document.querySelector('#home').hidden || timer) return;
+    timer = window.setInterval(() => showSlide((activeSlide + 1) % slides.length), 5000);
+  }
+
+  function updateToggle() {
+    toggle.setAttribute('aria-pressed', String(paused));
+    toggle.querySelector('span').textContent = paused ? '▶' : 'Ⅱ';
+    const action = paused ? 'resume' : 'pause';
+    toggle.setAttribute('aria-label', window.siteSlideshow?.controls[document.documentElement.lang]?.[action] || window.siteSlideshow?.controls.en[action]);
+  }
+
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    updateToggle();
+    if (paused) stopSlideshow();
+    else startSlideshow();
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopSlideshow();
+    else startSlideshow();
+  });
+  window.addEventListener('hashchange', () => {
+    if (document.querySelector('#home').hidden) stopSlideshow();
+    else startSlideshow();
+  });
+  reducedMotion.addEventListener('change', () => {
+    toggle.hidden = reducedMotion.matches;
+    if (reducedMotion.matches) stopSlideshow();
+    else startSlideshow();
+  });
+  window.addEventListener('site-language-change', updateToggle);
+
+  toggle.hidden = reducedMotion.matches;
+  showSlide(activeSlide);
+  updateToggle();
+  startSlideshow();
+}
