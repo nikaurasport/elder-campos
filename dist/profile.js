@@ -76,6 +76,150 @@ if (formationPicker && tacticalBoard) {
   });
 }
 
+const tacticalModels = [
+  {
+    id: 'attacking',
+    interval: 7300,
+    frames: [
+      [
+        { after: 0, ball: [14.5, 61], players: [[145,30],[145,70],[145,110],[145,150],[300,65],[300,115],[475,90],[700,25],[700,155],[850,90]] },
+        { after: 1400, ball: [39, 50], players: [[380,18],[180,40],[180,140],[120,90],[390,90],[430,65],[500,90],[730,25],[730,155],[850,90]] },
+        { after: 3100, ball: [52.5, 36], players: [[430,18],[180,40],[180,140],[120,90],[390,90],[470,65],[525,65],[740,25],[740,155],[870,90]] }
+      ],
+      [
+        { after: 0, ball: [52.5, 36], players: [[430,18],[180,40],[180,140],[120,90],[390,90],[470,65],[525,65],[740,25],[740,155],[870,90]] },
+        { after: 800, ball: [62, 36], players: [[650,12],[180,40],[180,140],[120,90],[390,90],[450,65],[610,90],[620,65],[620,115],[810,90]] },
+        { after: 1600, ball: [64, 50], players: [[710,12],[180,40],[180,140],[120,90],[390,90],[500,70],[640,90],[635,60],[635,120],[830,90]] },
+        { after: 2450, ball: [75, 72], players: [[780,12],[180,40],[180,140],[120,90],[390,90],[520,70],[675,90],[665,55],[750,130],[850,90]] }
+      ],
+      [
+        { after: 0, ball: [75, 72], players: [[780,12],[180,40],[180,140],[120,90],[390,90],[520,70],[675,90],[665,55],[750,130],[850,90]] },
+        { after: 1100, ball: [85, 17], players: [[850,15],[180,40],[180,140],[120,90],[390,90],[520,70],[820,75],[820,30],[820,145],[900,90]] },
+        { after: 2800, ball: [91, 50], players: [[900,15],[180,40],[180,140],[120,90],[390,90],[560,65],[850,58],[880,35],[870,140],[925,90]] },
+        { after: 4300, ball: [98, 50], players: [[930,15],[180,40],[180,140],[120,90],[390,90],[600,65],[860,55],[890,30],[890,150],[970,90]] }
+      ]
+    ]
+  },
+  {
+    id: 'defending',
+    interval: 4600,
+    ballPositions: [[24, 50], [20.5, 50], [9, 28]],
+    opponentPositions: [[240,90],[205,90],[90,50]],
+    playerPositions: [
+      [[410,60],[410,120],[560,35],[560,72],[560,108],[560,145],[710,35],[710,72],[710,108],[710,145],[850,90]],
+      [[345,65],[345,115],[480,38],[480,72],[480,108],[480,142],[625,38],[625,72],[625,108],[625,142],[850,90]],
+      [[280,50],[310,120],[400,35],[430,72],[430,108],[400,145],[570,35],[590,72],[590,108],[570,145],[850,90]]
+    ]
+  }
+];
+const phaseMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+tacticalModels.forEach(model => {
+  const section = document.getElementById(model.id);
+  const diagram = section.querySelector('.phase-visual');
+  const phases = [...section.querySelectorAll('[data-tactical-phase]')];
+  const players = [...diagram.querySelectorAll('.attack-players circle, .defense-players circle')];
+  const zones = [...diagram.querySelectorAll('[data-phase-zone]')];
+  const opponent = diagram.querySelector('.opponent-player');
+  let activePhase = -1;
+  let timer;
+  let frameTimers = [];
+  let pointerPaused = false;
+  let focusPaused = false;
+
+  function clearFrameTimers() {
+    frameTimers.forEach(window.clearTimeout);
+    frameTimers = [];
+  }
+
+  function applyFrame(frame) {
+    frame.players.forEach(([x, y], playerIndex) => {
+      players[playerIndex].setAttribute('cx', x);
+      players[playerIndex].setAttribute('cy', y);
+    });
+    if (frame.opponent && opponent) {
+      const [x, y] = frame.opponent;
+      opponent.setAttribute('cx', x);
+      opponent.setAttribute('cy', y);
+    }
+    diagram.style.setProperty('--ball-x', `${frame.ball[0]}%`);
+    diagram.style.setProperty('--ball-y', `${frame.ball[1]}%`);
+  }
+
+  function showPhase(index) {
+    clearFrameTimers();
+    activePhase = index;
+    const phaseName = phases[index].dataset.tacticalPhase;
+    phases.forEach((phase, phaseIndex) => {
+      const active = phaseIndex === activePhase;
+      phase.classList.toggle('is-current', active);
+      if (active) phase.setAttribute('aria-current', 'step');
+      else phase.removeAttribute('aria-current');
+    });
+    zones.forEach(zone => zone.classList.toggle('is-current', zone.dataset.phaseZone === phaseName));
+    const frames = model.frames?.[index];
+    if (frames) {
+      applyFrame(frames[0]);
+      if (!phaseMotion.matches) {
+        frames.slice(1).forEach(frame => {
+          frameTimers.push(window.setTimeout(() => applyFrame(frame), frame.after));
+        });
+      }
+    } else {
+      applyFrame({
+        ball: model.ballPositions[index],
+        players: model.playerPositions[index],
+        opponent: model.opponentPositions?.[index]
+      });
+    }
+  }
+
+  function stop() {
+    window.clearInterval(timer);
+    timer = undefined;
+    clearFrameTimers();
+  }
+
+  function sync() {
+    if (phaseMotion.matches || document.hidden || section.hidden || pointerPaused || focusPaused) {
+      stop();
+      if (activePhase < 0) showPhase(0);
+      return;
+    }
+    if (timer) return;
+    if (activePhase < 0) showPhase(0);
+    timer = window.setInterval(() => showPhase((activePhase + 1) % phases.length), model.interval);
+  }
+
+  phases.forEach((phase, index) => {
+    phase.addEventListener('pointerenter', () => {
+      pointerPaused = true;
+      stop();
+      showPhase(index);
+    });
+    phase.addEventListener('pointerleave', () => {
+      pointerPaused = false;
+      sync();
+    });
+    phase.addEventListener('focusin', () => {
+      focusPaused = true;
+      stop();
+      showPhase(index);
+    });
+    phase.addEventListener('focusout', event => {
+      if (!phase.contains(event.relatedTarget)) {
+        focusPaused = false;
+        sync();
+      }
+    });
+  });
+  window.addEventListener('hashchange', sync);
+  document.addEventListener('visibilitychange', sync);
+  phaseMotion.addEventListener('change', sync);
+  showPhase(0);
+  sync();
+});
+
 const heroSlideshow = document.querySelector('.coach-visual');
 
 if (heroSlideshow) {
@@ -141,4 +285,31 @@ if (heroSlideshow) {
   showSlide(activeSlide);
   updateToggle();
   startSlideshow();
+}
+
+const profileGallery = document.querySelector('.profile-photo');
+
+if (profileGallery) {
+  const slides = [...profileGallery.querySelectorAll('.profile-photo-slide')];
+  const caption = profileGallery.querySelector('.profile-photo-caption');
+  const toggle = profileGallery.querySelector('.profile-photo-switch');
+  let activeSlide = Math.max(0, slides.findIndex(slide => slide.classList.contains('is-active')));
+
+  function showProfilePhoto(index) {
+    activeSlide = index;
+    slides.forEach((slide, slideIndex) => {
+      const active = slideIndex === activeSlide;
+      slide.classList.toggle('is-active', active);
+      slide.setAttribute('aria-hidden', String(!active));
+    });
+    const language = document.documentElement.lang;
+    caption.textContent = window.siteSlideshow?.profileCaptions[language]?.[activeSlide] || window.siteSlideshow?.profileCaptions.en[activeSlide];
+  }
+
+  toggle.addEventListener('click', () => showProfilePhoto((activeSlide + 1) % slides.length));
+  window.addEventListener('site-language-change', () => {
+    const language = document.documentElement.lang;
+    caption.textContent = window.siteSlideshow?.profileCaptions[language]?.[activeSlide] || window.siteSlideshow?.profileCaptions.en[activeSlide];
+  });
+  showProfilePhoto(activeSlide);
 }
