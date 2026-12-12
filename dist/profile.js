@@ -1,8 +1,9 @@
 const sections = [...document.querySelectorAll('main section')];
-const names = ['Home','Profile','Philosophy','Methodology','Game model','Attacking','Defending','Honors','Contact'];
+const names = ['Overview','Profile','Philosophy','Methodology','Game model','Attacking','Defending','Players','Honors','Contact'];
 const nav = document.querySelector('nav');
 function render(){
-  const index = Math.max(0,sections.findIndex(s => '#'+s.id === location.hash));
+  const found = sections.findIndex(s => '#'+s.id === location.hash);
+  const index = found < 0 ? 0 : found;
   sections.forEach((s,i) => {
     s.hidden = i !== index;
     if(i === index) nav.children[i].setAttribute('aria-current','page');
@@ -14,9 +15,9 @@ function render(){
     if(sections[target]) link.href = '#'+sections[target].id;
     else link.removeAttribute('href');
   }
-  document.querySelector('output').textContent = (index+1)+' / '+sections.length;
+  document.querySelector('output').textContent = `${String(index+1).padStart(2,'0')} / ${String(sections.length).padStart(2,'0')}`;
   document.querySelectorAll('.progress i').forEach((dot,i) => dot.classList.toggle('active', i === index));
-  document.title = names[index]+' · Elder Campos | AuraSport';
+  document.title = `${names[index]} · Elder Campos | AuraSport`;
   nav.children[index].scrollIntoView({block:'nearest',inline:'nearest'});
   window.scrollTo(0,0);
 }
