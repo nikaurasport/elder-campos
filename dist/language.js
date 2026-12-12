@@ -195,7 +195,12 @@
     'Luca Meirelles wearing Shakhtar Donetsk colors': ['Luca Meirelles usando as cores do Shakhtar Donetsk', 'لوكا ميريليس بألوان شاختار دونيتسك', 'Luca Meirelles con los colores del Shakhtar Donetsk', 'Ο Luca Meirelles με τα χρώματα της Shakhtar Donetsk', 'シャフタール・ドネツクのカラーを身に着けたルカ・メイレレス', '身穿顿涅茨克矿工队服的卢卡·梅雷莱斯', '샤흐타르 도네츠크 유니폼을 입은 루카 메이렐리스']
   };
 
-  const select = document.getElementById('language-select');
+  const picker = document.querySelector('.language-picker');
+  const toggle = document.getElementById('language-toggle');
+  const menu = document.getElementById('language-menu');
+  const languageButtons = [...menu.querySelectorAll('[data-language]')];
+  const flags = { en: '🇬🇧', pt: '🇧🇷', ar: '🇸🇦', es: '🇪🇸', el: '🇬🇷', ja: '🇯🇵', zh: '🇨🇳', ko: '🇰🇷' };
+  const languageLabels = { en: 'English', pt: 'Português', ar: 'العربية', es: 'Español', el: 'Ελληνικά', ja: '日本語', zh: '简体中文', ko: '한국어' };
   const originalText = new WeakMap();
   const originalAlt = new WeakMap();
   const phraseMap = new Map(Object.entries(phrases).map(([source, translations]) => [
@@ -207,7 +212,9 @@
     const activeLanguage = sectionNames[language] ? language : 'en';
     document.documentElement.lang = activeLanguage;
     document.documentElement.dir = activeLanguage === 'ar' ? 'rtl' : 'ltr';
-    select.value = activeLanguage;
+    toggle.textContent = flags[activeLanguage];
+    toggle.lang = activeLanguage;
+    languageButtons.forEach(button => button.setAttribute('aria-checked', String(button.dataset.language === activeLanguage)));
 
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     let node;
@@ -271,7 +278,8 @@
       'nav': sectionNames[activeLanguage].join(', '),
       '.brand': activeLanguage === 'pt' ? 'Página inicial AuraSport' : activeLanguage === 'ar' ? 'الصفحة الرئيسية لـ AuraSport' : activeLanguage === 'es' ? 'Inicio de AuraSport' : activeLanguage === 'el' ? 'Αρχική AuraSport' : activeLanguage === 'ja' ? 'AuraSport ホーム' : activeLanguage === 'zh' ? 'AuraSport 首页' : activeLanguage === 'ko' ? 'AuraSport 홈' : 'AuraSport home',
       '.systems': activeLanguage === 'pt' ? 'Selecione um esquema tático' : activeLanguage === 'ar' ? 'اختر تشكيلاً تكتيكياً' : activeLanguage === 'es' ? 'Selecciona un sistema táctico' : activeLanguage === 'el' ? 'Επιλέξτε τακτικό σχηματισμό' : activeLanguage === 'ja' ? 'フォーメーションを選択' : activeLanguage === 'zh' ? '选择战术阵型' : activeLanguage === 'ko' ? '전술 포메이션 선택' : 'Select a tactical formation',
-      '#language-select': activeLanguage === 'pt' ? 'Escolher idioma' : activeLanguage === 'ar' ? 'اختر اللغة' : activeLanguage === 'es' ? 'Elegir idioma' : activeLanguage === 'el' ? 'Επιλογή γλώσσας' : activeLanguage === 'ja' ? '言語を選択' : activeLanguage === 'zh' ? '选择语言' : activeLanguage === 'ko' ? '언어 선택' : 'Choose language'
+      '#language-toggle': `${languageLabels[activeLanguage]} · ${phraseMap.get('Choose language')[activeLanguage]}`,
+      '#language-menu': phraseMap.get('Choose language')[activeLanguage]
     };
     for (const [selector, value] of Object.entries(localizedAttributes)) {
       document.querySelector(selector).setAttribute('aria-label', value);
@@ -312,7 +320,50 @@
     window.dispatchEvent(new CustomEvent('site-language-change', { detail: { language: activeLanguage } }));
   }
 
+  function setMenuOpen(open) {
+    menu.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+
   window.siteLanguageNames = sectionNames;
-  select.addEventListener('change', () => applyLanguage(select.value));
+  toggle.addEventListener('click', () => setMenuOpen(menu.hidden));
+  toggle.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !menu.hidden) {
+      setMenuOpen(false);
+      return;
+    }
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+    setMenuOpen(true);
+    languageButtons[event.key === 'ArrowDown' ? 0 : languageButtons.length - 1].focus();
+  });
+  menu.addEventListener('click', event => {
+    const button = event.target.closest('[data-language]');
+    if (!button) return;
+    applyLanguage(button.dataset.language);
+    setMenuOpen(false);
+    toggle.focus();
+  });
+  menu.addEventListener('keydown', event => {
+    const index = languageButtons.indexOf(document.activeElement);
+    let nextIndex = index;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (index + 1) % languageButtons.length;
+    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (index - 1 + languageButtons.length) % languageButtons.length;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = languageButtons.length - 1;
+    else if (event.key === 'Escape') {
+      setMenuOpen(false);
+      toggle.focus();
+      return;
+    } else return;
+    event.preventDefault();
+    languageButtons[nextIndex].focus();
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!picker.contains(event.target)) setMenuOpen(false);
+  });
+  picker.addEventListener('focusout', event => {
+    if (!picker.contains(event.relatedTarget)) setMenuOpen(false);
+  });
   applyLanguage(localStorage.getItem('elder-campos-language') || 'en', false);
 })();

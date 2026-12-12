@@ -24,24 +24,64 @@ header {
 .language-picker {
   flex: none;
   margin-left: 0;
+  position: relative;
 }
 
-.language-picker select {
+.language-toggle {
   min-height: 38px;
-  max-width: 9rem;
-  padding: .35rem 1.8rem .35rem .65rem;
+  min-width: 44px;
+  padding: .2rem .4rem;
   border: 1px solid var(--line);
   border-radius: 0;
   background: #101f36;
   color: var(--ink);
-  font: inherit;
-  font-size: .82rem;
+  font: 1.35rem/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
   cursor: pointer;
 }
 
-.language-picker select:focus-visible {
+.language-toggle:hover,
+.language-menu button:hover,
+.language-menu button[aria-checked="true"] {
+  border-color: var(--accent);
+  background: #183252;
+}
+
+.language-toggle:focus-visible,
+.language-menu button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+.language-menu {
+  position: absolute;
+  top: calc(100% + .4rem);
+  right: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(4, 40px);
+  gap: .35rem;
+  padding: .5rem;
+  border: 1px solid var(--line);
+  background: #080f1c;
+  box-shadow: 0 10px 24px #0008;
+}
+
+.language-menu[hidden] {
+  display: none;
+}
+
+.language-menu button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 1.4rem/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  cursor: pointer;
 }
 
 .sr-only {
@@ -520,10 +560,10 @@ output {
     z-index: 2;
   }
 
-  .language-picker select {
-    max-width: 7.7rem;
+  .language-toggle {
     min-height: 34px;
-    font-size: .76rem;
+    min-width: 40px;
+    font-size: 1.2rem;
   }
 
   header nav {

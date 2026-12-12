@@ -10,7 +10,19 @@
   <a class="brand" href="#home" aria-label="AuraSport home"><img class="aura-mark" src="aurasport.png" alt="AuraSport"></a>
   <nav aria-label="Profile sections"><a href="#home">Overview</a><a href="#identity">Profile</a><a href="#philosophy">Philosophy</a><a href="#methodology">Methodology</a><a href="#game-model">Game model</a><a href="#attacking">Attacking</a><a href="#defending">Defending</a><a href="#players">Players</a><a href="#honors">Honors</a><a href="#contacts">Contact</a></nav>
   <span class="edition">COACH PROFILE &nbsp;/&nbsp; 2026</span>
-  <label class="language-picker"><span class="sr-only">Choose language</span><select id="language-select" aria-label="Choose language"><option value="en">English</option><option value="pt">Português</option><option value="ar">العربية</option><option value="es">Español</option><option value="el">Ελληνικά</option><option value="ja">日本語</option><option value="zh">简体中文</option><option value="ko">한국어</option></select></label>
+  <div class="language-picker">
+    <button class="language-toggle" id="language-toggle" type="button" aria-label="Choose language" aria-haspopup="menu" aria-expanded="false">🇬🇧</button>
+    <div class="language-menu" id="language-menu" role="menu" aria-label="Choose language" hidden>
+      <button type="button" role="menuitemradio" data-language="en" lang="en" aria-label="English" aria-checked="true">🇬🇧</button>
+      <button type="button" role="menuitemradio" data-language="pt" lang="pt" aria-label="Português" aria-checked="false">🇧🇷</button>
+      <button type="button" role="menuitemradio" data-language="ar" lang="ar" aria-label="العربية" aria-checked="false">🇸🇦</button>
+      <button type="button" role="menuitemradio" data-language="es" lang="es" aria-label="Español" aria-checked="false">🇪🇸</button>
+      <button type="button" role="menuitemradio" data-language="el" lang="el" aria-label="Ελληνικά" aria-checked="false">🇬🇷</button>
+      <button type="button" role="menuitemradio" data-language="ja" lang="ja" aria-label="日本語" aria-checked="false">🇯🇵</button>
+      <button type="button" role="menuitemradio" data-language="zh" lang="zh" aria-label="简体中文" aria-checked="false">🇨🇳</button>
+      <button type="button" role="menuitemradio" data-language="ko" lang="ko" aria-label="한국어" aria-checked="false">🇰🇷</button>
+    </div>
+  </div>
 </header>
 <main>
 <section id="home" class="cover">
