@@ -232,9 +232,12 @@ p {
   opacity: 1;
 }
 
-.coach-visual .hero-slide[src*="brazil-training"],
-.coach-visual .hero-slide[src*="trophy"] {
+.coach-visual .hero-slide[src*="brazil-training"] {
   object-position: center 35%;
+}
+
+.coach-visual .hero-slide[src*="trophy"] {
+  object-position: center top;
 }
 
 .coach-visual figcaption,
