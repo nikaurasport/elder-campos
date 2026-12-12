@@ -1179,14 +1179,13 @@ summary:focus-visible {
   }
 
   .cover h1 {
-    position: absolute;
-    inset: -24svh 0 auto;
-    z-index: -1;
-    color: #ffffff52;
+    position: relative;
+    inset: auto;
+    z-index: 1;
+    color: #fff;
     font-size: clamp(3rem, 15vw, 4rem);
     line-height: .9;
     margin: 0;
-    mix-blend-mode: screen;
     pointer-events: none;
   }
 
