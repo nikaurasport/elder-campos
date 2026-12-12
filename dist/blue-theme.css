@@ -1,0 +1,429 @@
+:root {
+  color-scheme: dark;
+  --paper: #0b1424;
+  --ink: #f4f7fc;
+  --muted: #b0bfd3;
+  --line: #344965;
+  --accent: #86bdff;
+  --soft: #172844;
+  font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  letter-spacing: .01em;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+body {
+  background: var(--paper);
+}
+
+header,
+footer {
+  background: #080f1c;
+  border-color: var(--line);
+}
+
+.aura-mark {
+  filter: brightness(0) invert(1);
+}
+
+nav a {
+  color: #b4c3d6;
+}
+
+nav [aria-current] {
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.edition,
+small,
+.eyebrow,
+.player-index {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .08em;
+}
+
+h1,
+h2 {
+  font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 850;
+  letter-spacing: -.025em;
+  line-height: .95;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(4.6rem, 9vw, 9rem);
+}
+
+section > h2 {
+  font-size: clamp(2.8rem, 5.4vw, 5.8rem);
+  margin: 1rem 0 2rem;
+}
+
+p,
+.cover-deck,
+.cover-meta,
+.microcycle span,
+.attacking-grid li {
+  color: #d2dced;
+}
+
+p {
+  letter-spacing: .005em;
+  line-height: 1.58;
+}
+
+.lead {
+  font-family: inherit;
+  letter-spacing: -.012em;
+  line-height: 1.22;
+}
+
+.cover {
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - 125px);
+  padding: clamp(2rem, 5vw, 6rem);
+  background: linear-gradient(108deg, #0a1427 15%, #123b70 58%, #527fae 115%);
+}
+
+.cover:before {
+  z-index: -2;
+  border-color: #ffffff24;
+}
+
+.cover:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #0b1424 0%, #0b1424dc 39%, #0b142450 69%, transparent 100%);
+  pointer-events: none;
+}
+
+.cover .intro {
+  max-width: 54%;
+  padding: 1.3rem 0;
+}
+
+.cover .eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--accent);
+  font-size: .84rem;
+  text-transform: uppercase;
+}
+
+.cover h1 {
+  margin: .2em 0 .16em;
+}
+
+.cover-deck {
+  max-width: 520px;
+}
+
+.coach-visual {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: 58%;
+  height: auto;
+  min-height: 0;
+  background: transparent;
+}
+
+.coach-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 30% center;
+  filter: none;
+}
+
+.coach-visual figcaption,
+.profile-photo figcaption {
+  background: linear-gradient(transparent, #07101dcc);
+}
+
+.cover-number {
+  color: #c3ddff0a;
+}
+
+.button,
+.secondary {
+  border-color: var(--accent);
+}
+
+.button {
+  background: var(--accent);
+  color: #07162a;
+}
+
+.secondary {
+  color: var(--accent);
+}
+
+.button:hover {
+  background: #b4d7ff;
+  border-color: #b4d7ff;
+  color: #07162a;
+}
+
+.secondary:hover {
+  background: #172844;
+}
+
+.profile-photo {
+  background: #17243a;
+}
+
+.statement {
+  border-color: var(--accent);
+}
+
+.weeks article,
+.attacking-grid article {
+  background: #13233b;
+  border-color: #344965;
+}
+
+.weeks article {
+  border-top-color: var(--accent);
+}
+
+.weeks article > b,
+.attacking-grid article > b,
+.microcycle b {
+  color: var(--accent);
+}
+
+.systems strong {
+  color: var(--ink);
+  border-color: var(--line);
+  background: #101f36;
+}
+
+.tactical-board {
+  background: #12233d;
+  border-color: #344965;
+}
+
+.pitch-lines {
+  border-color: #7292b8;
+  background: repeating-linear-gradient(90deg, #132946 0 12.5%, #183252 12.5% 25%);
+}
+
+.pitch-lines:before,
+.pitch-lines:after,
+.pitch-lines i,
+.pitch-lines em {
+  border-color: #7292b8;
+}
+
+.pitch-lines b {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px #86bdff24;
+}
+
+.board-label {
+  color: var(--ink);
+}
+
+.principles,
+.principles article {
+  border-color: var(--line);
+}
+
+.principles article > span,
+.refs a {
+  color: var(--accent);
+}
+
+.record-stat {
+  background: #13233b;
+  color: var(--ink);
+}
+
+.record-stat strong {
+  color: var(--accent);
+}
+
+.record-stat span,
+.record-stat small {
+  color: #d2dced;
+}
+
+.featured-players {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.player-card {
+  min-width: 0;
+  background: #13233b;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+}
+
+.player-card img {
+  height: clamp(240px, 28vw, 380px);
+  background: #fff;
+  object-position: center 25%;
+}
+
+.player-card h3 {
+  font-family: inherit;
+  font-weight: 750;
+  letter-spacing: -.015em;
+}
+
+.player-card p {
+  min-height: 0;
+  color: #c4d2e4;
+}
+
+.player-card b {
+  color: var(--accent);
+}
+
+.player-directory {
+  border-color: var(--line);
+}
+
+.player-directory summary:after {
+  color: var(--accent);
+}
+
+table {
+  color: var(--ink);
+}
+
+th,
+td {
+  border-color: var(--line);
+}
+
+th {
+  color: var(--accent);
+}
+
+dt,
+dd {
+  border-color: var(--line);
+}
+
+dt {
+  color: var(--muted);
+}
+
+dd {
+  color: var(--ink);
+}
+
+.impact > div {
+  background: #13233b;
+  border-color: var(--accent);
+}
+
+.impact strong {
+  color: var(--accent);
+}
+
+.impact span {
+  color: var(--muted);
+}
+
+.contact-card {
+  border-color: var(--line);
+  border-top-color: var(--accent);
+  background: #101f36;
+}
+
+#contacts .aura-mark {
+  filter: brightness(0) invert(1);
+}
+
+.progress i {
+  background: #344965;
+}
+
+.progress .active {
+  background: var(--accent);
+}
+
+a:focus-visible,
+summary:focus-visible {
+  outline-color: var(--accent);
+}
+
+@media (max-width: 800px) {
+  .cover {
+    min-height: calc(100svh - 125px);
+  }
+
+  .cover .intro {
+    max-width: 58%;
+  }
+
+  .coach-visual {
+    width: 60%;
+  }
+}
+
+@media (max-width: 600px) {
+  .cover {
+    min-height: calc(100svh - 142px);
+    align-items: flex-end;
+    padding: 1.3rem 1.1rem;
+  }
+
+  .cover:after {
+    background: linear-gradient(to bottom, transparent 15%, #0b142455 36%, #0b1424 72%);
+  }
+
+  .coach-visual {
+    width: 86%;
+    height: 65%;
+    inset: 0 0 auto auto;
+    max-height: none;
+    margin: 0;
+  }
+
+  .coach-visual img {
+    object-position: right top;
+  }
+
+  .cover .intro {
+    max-width: 100%;
+    padding: 0;
+    margin-top: 25svh;
+  }
+
+  .cover h1 {
+    font-size: clamp(3.6rem, 16vw, 5.4rem);
+  }
+
+  .cover h1 br {
+    display: none;
+  }
+
+  .cover-deck {
+    font-size: 1.06rem;
+  }
+
+  .featured-players {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .player-card img {
+    height: clamp(240px, 75vw, 360px);
+  }
+
+  .record-stat {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .55rem;
+  }
+}
