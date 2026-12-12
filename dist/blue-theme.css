@@ -309,6 +309,14 @@ p {
   opacity: 1;
 }
 
+.coach-visual .hero-slide[src*="IMG_0761"] {
+  object-position: center top;
+}
+
+.coach-visual .hero-slide[src*="brazil-training"] {
+  object-position: center 67%;
+}
+
 .coach-visual figcaption,
 .profile-photo figcaption {
   z-index: 2;
@@ -686,6 +694,12 @@ output {
   .systems .formation {
     padding: .5rem .65rem;
     font-size: .82rem;
+  }
+}
+
+@media (min-aspect-ratio: 3 / 2) {
+  .coach-visual .hero-slide[src*="brazil-training"] {
+    object-position: center 25%;
   }
 }
 
