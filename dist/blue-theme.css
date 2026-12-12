@@ -357,6 +357,130 @@ p {
   }
 }
 
+#identity,
+#philosophy {
+  padding-block: clamp(2rem, 3.8vw, 3rem);
+}
+
+#identity > h2,
+#philosophy > h2 {
+  margin-bottom: 1.3rem;
+}
+
+#identity .profile-split {
+  grid-template-columns: .8fr 1fr;
+  align-items: center;
+  gap: clamp(1.2rem, 3.5vw, 3.5rem);
+}
+
+#identity .profile-photo {
+  height: clamp(300px, 32vw, 420px);
+}
+
+#identity .profile-photo img {
+  object-position: center top;
+}
+
+#identity .profile-copy .lead {
+  font-size: clamp(1.35rem, 2.2vw, 2.1rem);
+}
+
+#identity .profile-copy > p + p {
+  margin-top: .8rem;
+  font-size: .92rem;
+}
+
+#identity .profile-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr);
+  gap: 1rem;
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+#identity .profile-details h3 {
+  margin-bottom: .35rem;
+  font-size: 1rem;
+}
+
+#identity .profile-details p {
+  font-size: .82rem;
+  line-height: 1.45;
+}
+
+#identity .profile-details > div + div {
+  padding-left: 1rem;
+  border-left: 1px solid var(--line);
+}
+
+#philosophy .principles article {
+  padding: 1.05rem 0;
+}
+
+#philosophy .principles p {
+  font-size: .92rem;
+  line-height: 1.45;
+}
+
+#philosophy .philosophy-statements {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.4rem;
+}
+
+#philosophy .statement {
+  display: block;
+  width: auto;
+  margin: 0;
+  padding: 1rem 0;
+}
+
+#philosophy .statement p {
+  margin-top: .4rem;
+  font-size: .9rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  #identity .profile-split {
+    grid-template-columns: .75fr 1fr;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 620px) {
+  #identity .profile-split {
+    grid-template-columns: 1fr;
+  }
+
+  #identity .profile-photo {
+    height: 300px;
+    max-width: 320px;
+  }
+
+  #identity .profile-details {
+    grid-template-columns: 1fr;
+    gap: .8rem;
+  }
+
+  #identity .profile-details > div + div {
+    padding: .8rem 0 0;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  #philosophy .principles article {
+    padding: .8rem 0;
+  }
+
+  #philosophy .philosophy-statements {
+    grid-template-columns: 1fr;
+    gap: .4rem;
+  }
+}
+
 .featured-players {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.2rem;
